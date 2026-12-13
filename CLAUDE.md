@@ -82,9 +82,9 @@ Entity naming across `number.py` and `sensor.py` goes through
 `_attr_name` before it ever consults the translation key, so setting both
 silently kills every translation.
 
-## Planning workflow — OpenSpec under `opsx`
+## Planning workflow — OpenSpec
 
-All non-trivial changes go through OpenSpec before code lands. The experimental `opsx` schema (artifact-driven: proposal → design → specs → tasks) is configured. Drive it via the `/opsx:*` slash commands or the `openspec-*` skills (installed at user scope, not in this repo).
+All non-trivial changes go through OpenSpec before code lands. The `spec-driven` schema (artifact-driven: proposal → design → specs → tasks) is configured. Drive it via the `openspec-*` skills (`/openspec-propose`, `/openspec-apply-change`, `/openspec-archive-change`, ...), installed at user scope, not in this repo.
 
 ```
 openspec/
@@ -103,7 +103,7 @@ Validate any active change with:
 openspec validate <change-name> --strict
 ```
 
-When implementing tasks for an active change, prefer `/opsx:apply <change-name>` over manual edits — it walks `tasks.md` checkbox by checkbox. `/opsx:verify` checks the resulting code against the spec's scenarios before archive.
+When implementing tasks for an active change, prefer `/openspec-apply-change <change-name>` over manual edits — it walks `tasks.md` checkbox by checkbox. Before archiving, check the resulting code against the spec's scenarios.
 
 ## Conventions worth preserving
 
